@@ -398,7 +398,7 @@ const INFO={
 const UNITS=[['King Fahd Unit','Kidney transplantation','kidney',1],['Prostate Unit','Prostate disease','tz',3],['Oncology Unit','Tumours, such as bladder cancer','bladder',2],['Reconstruction Unit','Ureter and urethra repair','urethra',3],['Abulreesh Unit',"Children's urology",'ureter',0]];
 $('#junits').innerHTML=UNITS.map((u,i)=>`<button id="unit-${i}" data-k="${u[2]}" data-c="${u[3]}">${u[0]}<br><span style="font-weight:400">${u[1]}</span></button>`).join('');
 let T=window.THREE,R=null;
-try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('#msg').hidden=false}
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('#msg').textContent='This device could not start the 3D view. The text still tells the story.';$('#msg').hidden=false}
 if(R)go();
 function go(){
  const V=(x,y,z=0)=>new T.Vector3(x,y,z),scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.05,80),body=new T.Group();scene.add(body);
